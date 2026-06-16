@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBS - Öğrenci Paneli</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 min-h-screen flex">
+
+    <aside class="w-64 bg-white border-r border-slate-100 flex flex-col justify-between p-6 hidden md:flex">
+        <div>
+            <div class="flex items-center gap-3 mb-8 px-2">
+                <div class="h-9 w-9 bg-indigo-600 rounded-xl flex items-center justify-center shadow-md shadow-indigo-100">
+                    <span class="text-sm">📖</span>
+                </div>
+                <span class="font-bold text-slate-800 text-lg tracking-tight">OBS PANEL</span>
+            </div>
+            <nav class="space-y-2">
+                <a href="#" class="flex items-center gap-3 px-4 py-3 bg-indigo-50 text-indigo-600 font-medium rounded-xl">
+                    <span>Derslerim & Notlarım</span>
+                </a>
+            </nav>
+        </div>
+        <a href="/" onclick="oturumuKapat()" class="flex items-center gap-3 px-4 py-3 text-rose-500 hover:bg-rose-50 rounded-xl font-medium transition-all">
+            <span>Oturumu Kapat</span>
+        </a>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-10 overflow-y-auto">
+        <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800 tracking-tight">Hoş Geldiniz, <span id="ogrenciAd">Yükleniyor...</span></h1>
+                <p class="text-sm text-slate-400 mt-0.5">Bölüm: <span id="ogrenciBolum" class="font-semibold text-indigo-600">Yükleniyor...</span> | Öğrenci No: <span id="ogrenciNo" class="font-medium text-slate-600">Yükleniyor...</span></p>
+            </div>
+            <div class="flex items-center gap-3 bg-white px-4 py-2 rounded-2xl border border-slate-100 shadow-sm w-fit">
+                <div class="h-8 w-8 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center font-bold text-sm" id="profilIkon">--</div>
+                <span class="text-xs font-semibold text-slate-600">Aktif Dönem: 2025-2026 Güz</span>
+            </div>
+        </header>
+
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Dönem Ortalaması</span>
+                <div class="text-3xl font-bold text-slate-800 mt-2" id="statOrtalama">0.00</div>
+                <div class="text-xs text-emerald-500 font-medium mt-1">▲ Güncel Veri</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Kayıtlı Ders Sayısı</span>
+                <div class="text-3xl font-bold text-slate-800 mt-2" id="statDersSayisi">0 Ders</div>
+                <div class="text-xs text-slate-400 mt-1">Müfredata uygun</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Toplam Devamsızlık</span>
+                <div class="text-3xl font-bold text-slate-800 mt-2" id="statDevamsizlik">0 Gün</div>
+                <div class="text-xs text-amber-500 font-medium mt-1">⚠️ Sınır: 10 Gün</div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-slate-50 flex justify-between items-center bg-slate-50/50">
+                <h3 class="font-bold text-slate-800 tracking-tight">Mevcut Dönem Ders Notları</h3>
+                <span class="px-2.5 py-1 bg-indigo-50 text-indigo-600 rounded-lg text-xs font-semibold">Canlı Veritabanı</span>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-100 bg-slate-50/30">
+                            <th class="p-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Ders Kodu</th>
+                            <th class="p-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Ders Adı</th>
+                            <th class="p-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Açıldığı Bölüm</th>
+                            <th class="p-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-center">Vize</th>
+                            <th class="p-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-center">Final</th>
+                            <th class="p-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-center">Proje</th>
+                            <th class="p-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-center">Sunum</th>
+                            <th class="p-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-center">Devamsızlık</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dersTabloGövde" class="divide-y divide-slate-50 text-sm text-slate-600">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async function() {
+            const aktifKullaniciAdi = sessionStorage.getItem('aktifKullaniciAdi');
+            const rol = sessionStorage.getItem('rol');
+
+            if (!aktifKullaniciAdi || rol !== 'ogrenci') {
+                window.location.href = '/';
+                return;
+            }
+
+            try {
+                const yanit = await fetch(`/api/ogrenci/veriler?kullanici_adi=${aktifKullaniciAdi}`);
+                const veri = await yanit.json();
+
+                if (yanit.ok && veri.durum === 'basarili') {
+                    document.getElementById('ogrenciAd').innerText = veri.ad_soyad;
+                    document.getElementById('ogrenciBolum').innerText = veri.bolum;
+                    document.getElementById('ogrenciNo').innerText = veri.numara;
+                    
+                    const harfler = veri.ad_soyad.split(" ").map(n => n[0]).join("").substring(0,2).toUpperCase();
+                    document.getElementById('profilIkon').innerText = harfler;
+
+                    document.getElementById('statOrtalama').innerText = veri.istatistik.ortalama;
+                    document.getElementById('statDersSayisi').innerText = veri.istatistik.ders_sayisi + " Ders";
+                    document.getElementById('statDevamsizlik').innerText = veri.istatistik.toplam_devamsizlik + " Gün";
+
+                    const tabloGövde = document.getElementById('dersTabloGövde');
+                    tabloGövde.innerHTML = "";
+
+                    veri.dersler.forEach(ders => {
+                        const satir = `
+                            <tr class="hover:bg-slate-50/80 transition-all">
+                                <td class="p-4 font-semibold text-slate-700">${ders.ders_kodu}</td>
+                                <td class="p-4 font-medium text-slate-800">${ders.ders_adi}</td>
+                                <td class="p-4"><span class="px-2 py-1 bg-indigo-50 text-indigo-600 rounded-lg text-xs font-medium">${ders.bolum_adi}</span></td>
+                                <td class="p-4 text-center font-semibold text-slate-700">${ders.vize}</td>
+                                <td class="p-4 text-center font-semibold text-slate-700">${ders.final}</td>
+                                <td class="p-4 text-center font-semibold text-slate-700">${ders.proje}</td>
+                                <td class="p-4 text-center font-semibold text-slate-700">${ders.sunum}</td>
+                                <td class="p-4 text-center">
+                                    <span class="px-2 py-1 ${ders.devamsizlik > 4 ? 'bg-rose-50 text-rose-600' : 'bg-amber-50 text-amber-600'} rounded-lg text-xs font-medium">
+                                        ${ders.devamsizlik} Gün
+                                    </span>
+                                </td>
+                            </tr>
+                        `;
+                        tabloGövde.innerHTML += satir;
+                    });
+                } else {
+                    alert("Öğrenci verileri yüklenemedi!");
+                }
+            } catch (hata) {
+                console.error("Hata:", hata);
+                alert("Bağlantı hatası!");
+            }
+        });
+
+        function oturumuKapat() { sessionStorage.clear(); }
+    </script>
+</body>
+</html>
